@@ -1,0 +1,28 @@
+# linux_swap
+
+#swap / swappiness to optimize sys performance
+free -h
+swapon --sh
+fallocate -l 3G /swaptest
+chmod 600 /swaptest
+mkswap /swaptest
+swapon /swaptest
+swapon --sh
+
+free -h
+
+nano /etc/fstab
+            => /swaptest swap swap defaults 0 0
+
+swapoff -a
+sapon -a
+
+
+
+nano /etc/sysctl.conf
+         => vm.swappiness =20
+sysctl -p
+
+
+cat /proc/sys/vm/swappiness
+               = 20
